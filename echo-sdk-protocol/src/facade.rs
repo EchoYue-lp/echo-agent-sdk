@@ -1474,7 +1474,9 @@ const PROVEN_LANGUAGE_LOCAL_SOURCES: &[&str] = &[
     "echo_orchestration::human_loop::SelectionResponder",
     "echo_state::audit::file::FileAuditLogger",
     "echo_state::audit::memory::InMemoryAuditLogger",
+    // The pinned parity manifest uses openai. The protocol layout moves the same client to chat.
     "echo_integration::providers::openai::OpenAiClient",
+    "echo_integration::providers::chat::OpenAiClient",
     "echo_integration::providers::anthropic::AnthropicClient",
     "echo_orchestration::human_loop::console::ConsoleHumanLoopProvider",
     "echo_orchestration::human_loop::webhook::WebhookHumanLoopProvider",
@@ -4283,6 +4285,7 @@ mod tests {
             "echo_orchestration::human_loop::classifier::RuleClassifier::new",
             "echo_state::audit::memory::InMemoryAuditLogger::new",
             "echo_integration::providers::openai::OpenAiClient::new",
+            "echo_integration::providers::chat::OpenAiClient::new",
             "echo_agent::context::ContextAssembler::assemble",
             "echo_core::plugin::manifest::PluginManifest::from_json",
         ] {
