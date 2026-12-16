@@ -2841,6 +2841,31 @@ fn acceptance_scope_reports_all_missing_sources_before_mutation_and_excludes_ret
 }
 
 #[test]
+fn subagent_access_mode_keeps_its_handle_when_rust_adds_serde() -> TestResult {
+    use echo_sdk_protocol::inventory::{InventoryEntry, ItemKind, classify_entry};
+    let path = "echo_agent::agent::subagent::types::SubagentAccessMode".to_owned();
+    let mut entry = InventoryEntry {
+        path: path.clone(),
+        kind: ItemKind::Enum,
+        source_paths: BTreeSet::from([path.clone()]),
+        signatures: BTreeMap::new(),
+        profiles: BTreeSet::new(),
+        declared_feature_requirements: BTreeSet::new(),
+        automatically_derived: false,
+    };
+    let other = "example::SubagentAccessMode".to_owned();
+    let serializable = BTreeSet::from([path, other.clone()]);
+    let classify = |item: &InventoryEntry| {
+        classify_entry(item, &serializable, &BTreeSet::new(), &BTreeSet::new()).0
+    };
+    assert_eq!(classify(&entry), SemanticClass::Handle);
+    entry.source_paths = BTreeSet::from([other.clone()]);
+    entry.path = other;
+    assert_eq!(classify(&entry), SemanticClass::WireValue);
+    Ok(())
+}
+
+#[test]
 fn security_defining_source_migration_preserves_existing_operations() -> TestResult {
     use echo_sdk_protocol::facade::{CanonicalRoute, resolve_route};
     let inventory = manifest()?;

@@ -1352,8 +1352,12 @@ mod tests {
     -> Result<(), String> {
         use super::managed::Projection as _;
         let mut checkpoint = echo_agent::state::AgentCheckpoint::new("中文🙂-generation");
-        checkpoint.messages_json =
-            r#"{"schema_version":2,"messages":[],"transcript_projection":null}"#.to_string();
+        checkpoint
+            .payload
+            .messages
+            .push(echo_agent::llm::types::Message::user(
+                "保留所有字段🧭".to_string(),
+            ));
         checkpoint.active_skills = vec!["技能".to_string()];
         checkpoint.blocked_reason = Some("pending receipt".to_string());
         checkpoint.timestamp =
@@ -1473,6 +1477,33 @@ mod tests {
         assert_eq!(absent.project()?.result, None);
         Ok(())
     }
+}
+
+/// Keep the SDK string boundary while validating the framework's typed payload,
+/// including any pending transcript projection that managed recovery must retain.
+#[cfg(feature = "sdk-facade-adapters")]
+pub(crate) fn encode_checkpoint(
+    checkpoint: &echo_agent::state::AgentCheckpoint,
+) -> Result<String, String> {
+    let payload = checkpoint
+        .restore_managed_runtime_payload()
+        .map_err(|e| e.to_string())?;
+    serde_json::to_string(payload).map_err(|e| e.to_string())
+}
+
+#[cfg(feature = "sdk-facade-adapters")]
+pub(crate) fn decode_checkpoint(
+    checkpoint: &mut echo_agent::state::AgentCheckpoint,
+    raw: &str,
+) -> echo_agent::error::Result<()> {
+    // Preserve the runtime-state serialization failure exposed by the string API.
+    checkpoint.payload = serde_json::from_str(raw).map_err(|error| {
+        echo_agent::error::RuntimeStateError::SerializationError(format!(
+            "Failed to deserialize current checkpoint payload: {error}"
+        ))
+    })?;
+    checkpoint.restore_managed_runtime_payload()?;
+    Ok(())
 }
 
 /// Explicit field projections for the framework's managed persistence facts.
@@ -1884,9 +1915,10 @@ pub(crate) mod managed {
     impl Projection for state::AgentCheckpoint {
         type Wire = AgentCheckpointWire;
         fn project(self) -> Result<Self::Wire, String> {
+            let messages_json = super::encode_checkpoint(&self)?;
             Ok(AgentCheckpointWire {
                 conversation_id: self.conversation_id,
-                messages_json: self.messages_json,
+                messages_json,
                 active_skills: self.active_skills,
                 blocked_reason: self.blocked_reason,
                 working_dir: self.working_dir.project()?,
@@ -1895,7 +1927,8 @@ pub(crate) mod managed {
         }
         fn restore(wire: Self::Wire) -> Result<Self, String> {
             let mut checkpoint = Self::new(wire.conversation_id);
-            checkpoint.messages_json = wire.messages_json;
+            super::decode_checkpoint(&mut checkpoint, &wire.messages_json)
+                .map_err(|error| error.to_string())?;
             checkpoint.active_skills = wire.active_skills;
             checkpoint.blocked_reason = wire.blocked_reason;
             checkpoint.working_dir = Projection::restore(wire.working_dir)?;

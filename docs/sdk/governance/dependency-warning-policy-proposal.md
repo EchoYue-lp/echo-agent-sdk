@@ -1,5 +1,18 @@
 # SDK 依赖重复版本警告规则裁决
 
+## 2026-12-16 SDK 依赖范围
+
+仅适用于框架 `3496f854083e1605f2015a113e02c1d36a49dd1c` 和本仓 `Cargo.lock`
+`f586d42ac0174cf9c89de53d3b22f9d84efbc1e8333be62aaf1ac9be0de8c6ed`。共 647 个包，其中 9 个 Git 包同源。
+[正式基线](../../../.cargo/cargo-deny-duplicate-baseline.json) 精确记录 49 组重复依赖的 108 个身份。
+本次确认的清单 SHA-256 为 `df49e29c85a2e26134cdebbedecce4759d03c1e15692c4f096df09e018761d0f`。
+
+本次保留三项停止维护告警，分别为 chrono 0.4.45（RUSTSEC-2026-0543）、
+chrono-tz 0.10.4（RUSTSEC-2026-0555）和 humantime 2.4.0（RUSTSEC-2026-0542）。
+原 quick-xml 和 bincode 条目仍列在审计配置中，已删除 rsa 例外。授权仅限本次精确版本。
+每次合并前在线扫描实际锁和框架按原始注册表来源还原的锁，另行核对来源、许可、公告及重复依赖。
+出现新增风险、来源变动、版本撤回或报告不完整时停止合并并复评。
+
 ## 2026-11-09 SDK 新锁的独立精确裁决
 
 用户对列出精确 pin、锁和新增身份的本次问题直接回答：“同意，仅本次 SDK 精确绑定（推荐）”。原问题与回答保存在主根 `.echo-semantic/local/dependency-exact-binding-20261109-r01/authorization.json`，SHA256 `b940901e6c755ea39725be1ad184c6713aa6c9c388f9c29e8d1b4d2ffd305733`。

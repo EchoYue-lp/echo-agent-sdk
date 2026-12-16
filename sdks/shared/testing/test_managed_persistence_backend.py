@@ -42,7 +42,7 @@ def checkpoint(pending=None):
 
 def batch():
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "operation_id": "projection-1",
         "payload_digest": "digest-1",
         "conversation_id": "会话🙂",
@@ -284,6 +284,22 @@ class BackendTest(unittest.TestCase):
             )
         )["result"]["value"]["snapshot"]
         self.assertEqual(snapshot["checkpoint"], checkpoint())
+
+    def test_wrong_projection_schema_never_commits_a_receipt(self):
+        self.ensure()
+        before = self.backend.inspect()
+        for version in (1, True, 2.0, 3):
+            changed = {**batch(), "schema_version": version}
+            rejected = self.backend.dispatch(
+                call(
+                    "conversation_apply_transcript_projection_with_context",
+                    batch=changed,
+                )
+            )
+            self.assertEqual(rejected["error"]["message"], "unsupported batch schema")
+            after = self.backend.inspect()
+            for key in ("conversations", "receipts", "batches", "counters"):
+                self.assertEqual(after[key], before[key])
 
     def test_same_operation_changed_batch_or_ordinal_never_mutates(self):
         self.ensure()

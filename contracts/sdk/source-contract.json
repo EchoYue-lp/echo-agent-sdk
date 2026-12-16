@@ -3,8 +3,8 @@
   "inputs": [
     {
       "path": "contracts/sdk/accepted-external-contract.json",
-      "bytes": 10126189,
-      "sha256": "sha256:c54c3ad53b4cd9d525898023cd5185696e1020c4d859b047454e7c6ef1df19e3"
+      "bytes": 10126222,
+      "sha256": "sha256:be5072a56b1184025318aa04499fb90568d31db94b58444e6012b1b287f1c71a"
     },
     {
       "path": "contracts/sdk/accepted-facade-operation-catalog.json",
@@ -12,5 +12,5 @@
       "sha256": "sha256:7383897bff8dcdc8490cbd81b51f78c935a4523f54ebfd835ca927a988f08357"
     }
   ],
-  "aggregate_digest": "sha256:deabf98c197526aaa83a0cab4ba227d46e2fb90fa7a0eb250e0bfcbeffcff87a"
+  "aggregate_digest": "sha256:92cc263faa324477f595f87d8888454687daa2c6d9902cfeedcf2e1b4b912c6f"
 }

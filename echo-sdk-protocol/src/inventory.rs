@@ -1787,6 +1787,15 @@ pub fn classify_entry(
         }
         ItemKind::Function | ItemKind::Method => (SemanticClass::Operation, "callable-operation"),
         _ if is_handle => (SemanticClass::Handle, "long-lived-resource"),
+        // Rust serde support does not authorize a new cross-language value
+        // representation for the existing Subagent access-mode handle.
+        ItemKind::Enum
+            if entry
+                .source_paths
+                .contains("echo_agent::agent::subagent::types::SubagentAccessMode") =>
+        {
+            (SemanticClass::Handle, "opaque-nonwire-type")
+        }
         ItemKind::Struct | ItemKind::Enum | ItemKind::Union
             if process_local_types.contains(&entry.path) =>
         {

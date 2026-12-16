@@ -2,7 +2,7 @@
 schema_version: 1
 id: evidence.sdk-main747-retained-retirement-boundary
 kind: evidence
-observed_at: source:f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7
+observed_at: 5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4
 source_refs:
 - docs/adr/0042-sdk-a2a-lsp-retirement-boundary.md
 - contracts/sdk/accepted-external-contract.json
@@ -24,7 +24,7 @@ limitations:
 - 当前after原完整Rust/三语言/quickstart资格各按实际收据，不能充作before；当前main CI与发布另验。
 evidence_type: behavior_equivalence
 before_revision: 747be937226ce379d0abc04e0f3ba52029da5ed1
-after_revision: source:f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7
+after_revision: 5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4
 deleted_paths:
 - sdks/typescript/src/jwt_values.ts
 - sdks/python/src/echo_agent_sdk/jwt_values.py

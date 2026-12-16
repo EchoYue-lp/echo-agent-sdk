@@ -1,8 +1,20 @@
 # Framework main 精确 pin 与开发验证边界
 
-## 当前状态（2026-11-09）
+## 当前框架与检查点兼容性
 
-当前 Host 的唯一精确 Git 来源为 Framework main `3413d64dae23353c6d02c546ac374deded855827`，
+Host 固定使用框架 main 提交 `3496f854083e1605f2015a113e02c1d36a49dd1c`。
+[ADR 0047](../../adr/0047-checkpoint-payload.md) 只迁移检查点的 Rust 来源，保留 TypeScript、Python 和 Java
+原有调用方式和 `messages_json` 传输字段。该字段包含框架 v4 检查点 JSON 字符串。
+旧版本、裸数组或无效内容会返回错误，Host 不自动迁移历史数据。
+
+对应框架树为 `559e1741070dd4b2189bb416390e9d8bba94e4e5`。SDK 锁 SHA-256 为
+`f586d42ac0174cf9c89de53d3b22f9d84efbc1e8333be62aaf1ac9be0de8c6ed`，共 647 个包。
+8 个框架包和 docx-rs 0.4.22 共用此 HTTPS revision。Polars 和 Excel 相关包改用注册表版本。
+[依赖批准记录](dependency-warning-policy-proposal.md) 限定于本仓本次精确清单。
+
+## 2026-11-09 历史记录
+
+当时 Host 的唯一精确 Git 来源为 Framework main `3413d64dae23353c6d02c546ac374deded855827`，
 tree `82a242196acd66a92cf0ad3a8708fa2e14e83117`。SDK 锁 SHA-256 为
 `95e3caabaf5e72fc71ad1d6b79964eae1883b297f0006667e39c4c3a6eb8c5e5`，共 654 包；
 完整 locked metadata 的 13 个 Git 包来自同一 HTTPS revision，独立 Cargo checkout 的 HEAD 精确匹配。

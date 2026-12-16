@@ -4,8 +4,8 @@
   "id": "baseline.repository",
   "kind": "baseline",
   "source_snapshot": {
-    "base_revision": "449934d22f3ab69b867f02cfb64565e073c8660e",
-    "content_digest": "f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7"
+    "base_revision": "5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4",
+    "content_digest": "6beb79a4ea2875c7b4ccbb923fb00d615ee592d2ae0288a6e6d1b9b7490c1998"
   },
   "inventory_closure": "closed",
   "behavior_model_closure": "closed",
@@ -991,3 +991,10 @@ source_digest/git_file_paths/run_git 三函数和原常量的 AST，算法未改
 ### 2026-11-09 冷CI薄适配后的最终输入
 
 本次仅新增并验证CI原预检回放工程适配；原Action/producer/外部schema不变，Root将当前业务摘要从`source:3f52c537ef3dcccc7d3fa7f6c04236ae36ea968b94df9e0c5862d78adf2a0b64`更新为实际`source:745a7f65f51b53af86dd57528eab64cf4956c6b9600a4a99c64d50bf46a677d9`。两组历史strict原件与全部早先失败保留；新快照须执行原完整strict。
+
+## 2026-12-16 SDK 检查点来源迁移
+
+原业务摘要 `f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7` 经固定校验器核对，与 SDK
+`5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4` 的业务树一致。历史证据的观察版本改为该提交，
+原结果和覆盖范围保持不变。本轮检查点、Host 和跨语言验证分开记录在
+[本次依据](evidence/evidence.sdk-checkpoint-v4.md)。

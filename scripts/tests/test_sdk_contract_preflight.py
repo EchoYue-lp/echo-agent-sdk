@@ -11,14 +11,13 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-REVISION = "3413d64dae23353c6d02c546ac374deded855827"
+REVISION = "3496f854083e1605f2015a113e02c1d36a49dd1c"
 SOURCE = f"git+https://github.com/EchoYue-lp/echo-agent.git?rev={REVISION}#{REVISION}"
 PACKAGES = [
-    ("calamine", "0.38.0"), ("docx-rs", "0.4.22"), ("echo_agent", "0.2.0"),
+    ("docx-rs", "0.4.22"), ("echo_agent", "0.2.0"),
     ("echo_core", "0.2.0"), ("echo_execution", "0.2.0"), ("echo_integration", "0.2.0"),
     ("echo_macros", "0.2.0"), ("echo_orchestration", "0.2.0"), ("echo_state", "0.2.0"),
-    ("echo_tools", "0.2.0"), ("polars-arrow", "0.55.2"), ("polars-parquet", "0.55.2"),
-    ("rust_xlsxwriter", "0.82.0"),
+    ("echo_tools", "0.2.0"),
 ]
 
 
@@ -106,7 +105,7 @@ class SourcePreflightTests(unittest.TestCase):
         generation = calls.index(generations[0])
         self.assertTrue(any(call[0] == "git" and "diff" in call for call in calls[:generation]))
         manifests = [call for call in calls[:generation] if call[0] == "git" and "--show-toplevel" in call]
-        self.assertEqual(len(manifests), 14)  # 原 echo_agent root ＋全部十三 manifest。
+        self.assertEqual(len(manifests), 1 + len(PACKAGES))  # 原 echo_agent root ＋全部九个 manifest。
         self.assertTrue(any("native_message_contract" in call for call in calls if call[0] == "cargo"))
 
     def test_wrong_checkout_head_is_rejected(self):
@@ -118,7 +117,7 @@ class SourcePreflightTests(unittest.TestCase):
         self.assert_rejected_before_generation()
 
     def test_vendor_manifest_in_another_checkout_is_rejected(self):
-        self.env["PREFLIGHT_FOREIGN"] = "polars-parquet"
+        self.env["PREFLIGHT_FOREIGN"] = "docx-rs"
         self.assert_rejected_before_generation()
 
     def test_missing_vendor_manifest_is_rejected(self):
