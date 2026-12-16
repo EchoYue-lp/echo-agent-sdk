@@ -108,17 +108,20 @@ pub(crate) async fn dispatch_state(
                 .get_checkpoint(&scope)
                 .await
                 .map_err(|error| framework(STATE_METHOD, error))?;
-            let value = checkpoint
-                .as_ref()
-                .map(serde_json::to_value)
-                .transpose()
-                .map_err(|error| {
-                    invalid(
-                        STATE_METHOD,
-                        format!("checkpoint serialization failed: {error}"),
-                    )
-                })?
-                .unwrap_or(serde_json::Value::Null);
+            let value = if let Some(checkpoint) = checkpoint {
+                let messages = wire::encode_checkpoint(&checkpoint)
+                    .map_err(|error| invalid(STATE_METHOD, error))?;
+                let mut value = serde_json::to_value(checkpoint)
+                    .map_err(|error| invalid(STATE_METHOD, error.to_string()))?;
+                let fields = value
+                    .as_object_mut()
+                    .ok_or_else(|| invalid(STATE_METHOD, "checkpoint must be an object"))?;
+                fields.remove("payload");
+                fields.insert("messages_json".to_string(), messages.into());
+                value
+            } else {
+                serde_json::Value::Null
+            };
             wire(serde_json::json!({"checkpoint": value}))
         }
         "state.checkpoint.save" => {
@@ -129,13 +132,41 @@ pub(crate) async fn dispatch_state(
                     "state.checkpoint.save requires a checkpoint at argument 1",
                 )
             })?;
-            let checkpoint: echo_agent::state::AgentCheckpoint =
-                serde_json::from_value(payload.clone()).map_err(|error| {
-                    invalid(
-                        STATE_METHOD,
-                        format!("checkpoint payload malformed: {error}"),
-                    )
-                })?;
+            let mut envelope = payload.clone();
+            let fields = envelope
+                .as_object_mut()
+                .ok_or_else(|| invalid(STATE_METHOD, "checkpoint must be an object"))?;
+            if fields.contains_key("payload") {
+                return Err(invalid(
+                    STATE_METHOD,
+                    "use messages_json for SDK checkpoints",
+                ));
+            }
+            let raw = fields
+                .remove("messages_json")
+                .ok_or_else(|| invalid(STATE_METHOD, "missing messages_json"))?;
+            let raw = raw
+                .as_str()
+                .ok_or_else(|| invalid(STATE_METHOD, "messages_json must be a string"))?;
+            let mut decoded = echo_agent::state::AgentCheckpoint::new(
+                fields
+                    .get("conversation_id")
+                    .and_then(|id| id.as_str())
+                    .ok_or_else(|| invalid(STATE_METHOD, "missing conversation_id"))?,
+            );
+            wire::decode_checkpoint(&mut decoded, raw).map_err(|e| framework(STATE_METHOD, e))?;
+            fields.insert(
+                "payload".to_string(),
+                serde_json::to_value(decoded.payload)
+                    .map_err(|e| invalid(STATE_METHOD, e.to_string()))?,
+            );
+            let checkpoint: echo_agent::state::AgentCheckpoint = serde_json::from_value(envelope)
+                .map_err(|error| {
+                invalid(
+                    STATE_METHOD,
+                    format!("checkpoint payload malformed: {error}"),
+                )
+            })?;
             store
                 .save_checkpoint_for_scope(&scope, &checkpoint)
                 .await

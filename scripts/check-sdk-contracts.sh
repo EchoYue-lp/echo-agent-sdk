@@ -25,24 +25,24 @@ fi
 python3 scripts/check-a2a-lsp-retirement.py
 
 # 先验证实际来源再编译/rustdoc：source 字符串不能证明缓存 checkout 的真实字节。
-# 固定已发布main3413与13个精确name/version，移植main的HEAD/clean/manifest同根检查。
-framework_revision="3413d64dae23353c6d02c546ac374deded855827"
+# 固定已发布 main 3496f854 与 9 个精确name/version，移植main的HEAD/clean/manifest同根检查。
+framework_revision="3496f854083e1605f2015a113e02c1d36a49dd1c"
 framework_metadata=$(cargo metadata --format-version 1 --all-features --locked)
 expected_framework_source="git+https://github.com/EchoYue-lp/echo-agent.git?rev=${framework_revision}#${framework_revision}"
-expected_git_packages='[["calamine","0.38.0"],["docx-rs","0.4.22"],["echo_agent","0.2.0"],["echo_core","0.2.0"],["echo_execution","0.2.0"],["echo_integration","0.2.0"],["echo_macros","0.2.0"],["echo_orchestration","0.2.0"],["echo_state","0.2.0"],["echo_tools","0.2.0"],["polars-arrow","0.55.2"],["polars-parquet","0.55.2"],["rust_xlsxwriter","0.82.0"]]'
-# 八个Framework与五个vendor须同属精HTTPS已发布main3413；不只检查echo_agent一个包。
+expected_git_packages='[["docx-rs","0.4.22"],["echo_agent","0.2.0"],["echo_core","0.2.0"],["echo_execution","0.2.0"],["echo_integration","0.2.0"],["echo_macros","0.2.0"],["echo_orchestration","0.2.0"],["echo_state","0.2.0"],["echo_tools","0.2.0"]]'
+# 八个Framework与docx-rs 须同属精确 HTTPS 来源 main 3496f854；不只检查echo_agent一个包。
 framework_packages=$(printf '%s\n' "$framework_metadata" | jq -er \
   --arg source "$expected_framework_source" --argjson expected "$expected_git_packages" '
   [.packages[] | select((.source // "") | startswith("git+"))] as $git
   | [.packages[] | select(.name as $name | $expected | map(.[0]) | index($name))] as $packages
-  | if ($git | length) != 13
+  | if ($git | length) != 9
        or ([$git[] | [.name, .version]] | sort) != ($expected | sort)
        or ([$packages[] | [.name, .version]] | sort) != ($expected | sort)
        or any($packages[]; .source != $source or (.manifest_path | type) != "string")
-    then error("exact 13-package HTTPS framework source set drifted")
+    then error("exact 9-package HTTPS framework source set drifted")
     else $packages[] | [.name, .manifest_path] | @tsv end
 ') || {
-  echo "error: exact 13-package HTTPS framework source set drifted" >&2
+  echo "error: exact 9-package HTTPS framework source set drifted" >&2
   exit 1
 }
 framework_manifest=$(printf '%s\n' "$framework_metadata" | jq -er '.packages[] | select(.name == "echo_agent") | .manifest_path')

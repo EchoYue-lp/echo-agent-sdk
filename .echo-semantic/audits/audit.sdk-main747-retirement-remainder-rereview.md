@@ -4,7 +4,7 @@ id: audit.sdk-main747-retirement-remainder-rereview
 kind: audit
 lens: contract_evidence
 freshness: examined
-revision: source:f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7
+revision: 5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4
 source_refs:
 - docs/adr/0042-sdk-a2a-lsp-retirement-boundary.md
 - contracts/sdk/accepted-external-contract.json
@@ -22,7 +22,7 @@ finding_refs:
 boundary_ref: boundary.sdk-integrations
 challenges:
   retired-public-api-not-dead-code:
-    revision: source:f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7
+    revision: 5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4
     source_refs:
     - sdks/typescript/src/index.ts
     - sdks/python/src/echo_agent_sdk/__init__.py
@@ -33,7 +33,7 @@ challenges:
     - evidence.sdk-main747-retained-retirement-boundary
     result: 确认main747四JWT公开构造和三fixture standalone真实存在且被有意移除，保留CHANGED；没有误称死代码或全API等价。
   finite-static-equivalence-only:
-    revision: source:f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7
+    revision: 5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4
     source_refs:
     - contracts/sdk/accepted-external-contract.json
     - contracts/sdk/accepted-facade-operation-catalog.json
@@ -43,7 +43,7 @@ challenges:
     - evidence.sdk-main747-retained-retirement-boundary
     result: 原轻量checker独立自然0且stdout精同81714ea9；accepted source/alias/family另核0，两个原owner字节同，fixture调用按来源路径独立归类外部0。仅三有限静态matched。
   before-runtime-and-task-unknowns-preserved:
-    revision: source:f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7
+    revision: 5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4
     source_refs:
     - docs/adr/0042-sdk-a2a-lsp-retirement-boundary.md
     - contracts/sdk/accepted-external-contract.json

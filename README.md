@@ -16,9 +16,18 @@ Source-first TypeScript, Python, and Java SDKs for the Rust `echo-agent`
 framework, connected through a source-built ACP Host and the
 `_echo_agent/*` extension contract.
 
-## 当前来源与验证（2026-11-09）
+## 当前框架与检查点兼容性
 
-当前 Host 精确采用 Framework main `3413d64dae23353c6d02c546ac374deded855827`，
+Host 固定使用框架 main 提交 `3496f854083e1605f2015a113e02c1d36a49dd1c`。
+[ADR 0047](docs/adr/0047-checkpoint-payload.md) 只迁移检查点的 Rust 来源，保留 TypeScript、Python 和 Java
+原有调用方式和 `messages_json` 传输字段。该字段包含框架 v4 检查点 JSON 字符串。
+旧版本、裸数组或无效内容会返回错误，Host 不自动迁移历史数据。
+
+依赖锁、来源和审计范围见[框架版本记录](docs/sdk/governance/framework-development-pin-status.md)。
+
+## 2026-11-09 历史记录
+
+当时 Host 精确采用 Framework main `3413d64dae23353c6d02c546ac374deded855827`，
 SDK 锁 SHA-256 为 `95e3caabaf5e72fc71ad1d6b79964eae1883b297f0006667e39c4c3a6eb8c5e5`。
 锁内共 654 包，13 个 Git 包均来自同一精确 HTTPS 来源。accepted 范围为 5344 项身份／430 条路由；
 [ADR0046](docs/adr/0046-cache-layout-source-identity-projection.md) 的四条缓存字段来源处置

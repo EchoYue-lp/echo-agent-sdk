@@ -1,8 +1,18 @@
 # 原生消息与 SDK 执行事实
 
-## 当前来源与验证（2026-11-09）
+## 当前框架与检查点兼容性
 
-当前 Host 采用 Framework main `3413d64dae23353c6d02c546ac374deded855827`；SDK 精锁
+Host 固定使用框架 main 提交 `3496f854083e1605f2015a113e02c1d36a49dd1c`。
+[ADR 0047](../adr/0047-checkpoint-payload.md) 只迁移检查点的 Rust 来源，保留 TypeScript、Python 和 Java
+原有调用方式和 `messages_json` 传输字段。该字段包含框架 v4 检查点 JSON 字符串。
+旧版本、裸数组或无效内容会返回错误，Host 不自动迁移历史数据。
+
+读取或保存时，Host 使用框架校验消息、转录游标和未完成的转录投影。
+转录投影批次使用 v2，托管代际退役请求仍使用 v1，二者各自校验版本。
+
+## 2026-11-09 历史记录
+
+当时 Host 采用 Framework main `3413d64dae23353c6d02c546ac374deded855827`；SDK 精锁
 `95e3caabaf5e72fc71ad1d6b79964eae1883b297f0006667e39c4c3a6eb8c5e5` 含 654 包，
 13 个 Git 包同源。本机原完整 Rust／Host 与三语言入口已通过；TypeScript 527 项通过、
 Python 601 项及 18 个子测试通过，Java 400 项测试零失败、零错误，三个 quickstart 通过。

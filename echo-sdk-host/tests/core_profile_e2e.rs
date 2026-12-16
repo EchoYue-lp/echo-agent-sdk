@@ -5688,7 +5688,7 @@ async fn state_delivery_and_trace_families_use_framework_services()
             // a checkpoint, observe the runtime id, read it back, clear it.
             let checkpoint = serde_json::json!({
                 "conversation_id": "scope-e2e",
-                "messages_json": echo_agent::state::AgentCheckpoint::serialize_payload(Vec::new(), None)
+                "messages_json": serde_json::to_string(&echo_agent::state::AgentCheckpoint::new("scope-e2e").payload)
                     .map_err(|error| agent_client_protocol::Error::internal_error().data(error.to_string()))?,
                 "active_skills": [],
                 "blocked_reason": null,

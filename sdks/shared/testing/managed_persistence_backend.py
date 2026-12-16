@@ -571,7 +571,8 @@ class Backend:
                 "items",
             ),
         )
-        if batch["schema_version"] != 1 or isinstance(batch["schema_version"], bool):
+        # Only transcript projections moved to v2. Retirement is still v1.
+        if type(batch["schema_version"]) is not int or batch["schema_version"] != 2:
             raise invalid("unsupported batch schema")
         identity, digest = text(batch["operation_id"]), text(batch["payload_digest"])
         conversation_id = text(batch["conversation_id"])

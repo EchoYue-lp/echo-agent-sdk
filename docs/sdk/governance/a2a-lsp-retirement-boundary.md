@@ -4,9 +4,18 @@ Status: SDK consumer withdrawal under [ADR 0042](../../adr/0042-sdk-a2a-lsp-reti
 The original266 inventory below is a historical baseline; current Plan04
 withdraws269. 消费者撤出、Framework物理删除及SDK正式采用删后源分别验收；原固定pin不反向证明新源已采用。This document is not a second accepted-contract authority.
 
-## 当前来源（2026-11-09）
+## 当前框架与检查点兼容性
 
-SDK Host 当前精确采用 Framework main `3413d64dae23353c6d02c546ac374deded855827`，
+Host 固定使用框架 main 提交 `3496f854083e1605f2015a113e02c1d36a49dd1c`。
+[ADR 0047](../../adr/0047-checkpoint-payload.md) 只迁移检查点的 Rust 来源，保留 TypeScript、Python 和 Java
+原有调用方式和 `messages_json` 传输字段。该字段包含框架 v4 检查点 JSON 字符串。
+旧版本、裸数组或无效内容会返回错误，Host 不自动迁移历史数据。
+
+检查点沿用 `value:state`。A2A 和 LSP 的原撤出范围保持不变。
+
+## 2026-11-09 历史记录
+
+SDK Host 当时精确采用 Framework main `3413d64dae23353c6d02c546ac374deded855827`，
 SDK 锁为 `95e3caabaf5e72fc71ad1d6b79964eae1883b297f0006667e39c4c3a6eb8c5e5`，
 共 654 包，13 个 Git 包同源。当前 accepted 范围仍为 5344 项身份／430 条路由。
 [ADR0046](../../adr/0046-cache-layout-source-identity-projection.md) 的两退役、两接受只替换缓存

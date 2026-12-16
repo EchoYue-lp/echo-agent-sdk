@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "rust_public_inventory_telemetry",
-  "framework_source": "git+https://github.com/EchoYue-lp/echo-agent.git?rev=3413d64dae23353c6d02c546ac374deded855827#3413d64dae23353c6d02c546ac374deded855827",
+  "framework_source": "git+https://github.com/EchoYue-lp/echo-agent.git?rev=3496f854083e1605f2015a113e02c1d36a49dd1c#3496f854083e1605f2015a113e02c1d36a49dd1c",
   "extension_protocol_version": 1,
   "rustdoc_format_version": 61,
   "profiles": [
@@ -32,14 +32,14 @@
     "feature:topology",
     "feature:web"
   ],
-  "inventory_digest": "sha256:447d661033d57ca016e7319654173a921a16afb4e421a1faa99118c405319509",
-  "canonical_items": 11250,
+  "inventory_digest": "sha256:e2ddb8822ba16e8b5ac197eb199ddb3bed6bfca89efa758fc7f78a0287932447",
+  "canonical_items": 12269,
   "scope_counts": {
-    "deferred": 3005,
+    "deferred": 3868,
     "external_contract": 5344,
-    "host_or_rust_only": 1963,
+    "host_or_rust_only": 2065,
     "internal_helper": 95,
-    "language_intrinsic": 843
+    "language_intrinsic": 897
   },
   "blocking_scope": "external_contract",
   "runtime_negotiation_excludes": [

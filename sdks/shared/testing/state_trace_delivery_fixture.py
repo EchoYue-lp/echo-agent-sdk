@@ -18,7 +18,7 @@ def prepare(work):
     if (work / "fixture.json").exists():
         raise ValueError("refuse replacing prior fixture inputs")
     work.mkdir(parents=True, exist_ok=True)
-    # 数据由当前Framework公开serialize_payload真实生成；不在夹具手抄私有schema。
+    # 使用锁定框架的 AgentCheckpoint 和 restore_managed_runtime_payload 生成样本。
     payloads = json.loads(
         Path(__file__).with_name("current_checkpoint_payloads.json").read_text()
     )

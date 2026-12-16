@@ -2,7 +2,7 @@
 schema_version: 1
 id: evidence.sdk-main747-contract-input-maintenance
 kind: evidence
-observed_at: source:f3bbd9c3ae4a6e0c2132f00d1f39be88a0855eb1d8b00265936ddfb0295dfde7
+observed_at: 5bbaf9af09c7a8b232b1d7a2f3ebd3e1d193d7b4
 source_refs:
 - contracts/sdk/fixtures/extension/v1/extension-factory-instance-origin-valid.json
 - echo-sdk-protocol/src/managed.rs

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "authorization": "ACCEPTED_BY_HUMAN",
   "repository": "EchoYue-lp/echo-agent-sdk",
-  "lock_sha256": "95e3caabaf5e72fc71ad1d6b79964eae1883b297f0006667e39c4c3a6eb8c5e5",
-  "policy_sha256": "b18307d3e0afa05d0c1ad32004b59cb0a7fe62136e90037bec17738545b3013f",
+  "lock_sha256": "f586d42ac0174cf9c89de53d3b22f9d84efbc1e8333be62aaf1ac9be0de8c6ed",
+  "policy_sha256": "b86e3d0b809b58c833d442b1d13948a147900ea537b4b3ff690860a6aa9232c0",
   "tool_version": "cargo-deny 0.20.2",
   "command": [
     "cargo",
@@ -32,14 +32,14 @@
       ]
     },
     {
-      "name": "const-oid",
+      "name": "constant_time_eq",
       "identities": [
         {
-          "version": "0.10.2",
+          "version": "0.4.2",
           "source": "registry+https://github.com/rust-lang/crates.io-index"
         },
         {
-          "version": "0.9.6",
+          "version": "0.6.2",
           "source": "registry+https://github.com/rust-lang/crates.io-index"
         }
       ]
@@ -155,11 +155,24 @@
       "name": "hashlink",
       "identities": [
         {
-          "version": "0.10.0",
+          "version": "0.11.1",
           "source": "registry+https://github.com/rust-lang/crates.io-index"
         },
         {
-          "version": "0.9.1",
+          "version": "0.12.2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        }
+      ]
+    },
+    {
+      "name": "hmac",
+      "identities": [
+        {
+          "version": "0.12.1",
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        {
+          "version": "0.13.0",
           "source": "registry+https://github.com/rust-lang/crates.io-index"
         }
       ]
@@ -199,19 +212,6 @@
         },
         {
           "version": "0.39.0",
-          "source": "registry+https://github.com/rust-lang/crates.io-index"
-        }
-      ]
-    },
-    {
-      "name": "md-5",
-      "identities": [
-        {
-          "version": "0.10.6",
-          "source": "registry+https://github.com/rust-lang/crates.io-index"
-        },
-        {
-          "version": "0.11.0",
           "source": "registry+https://github.com/rust-lang/crates.io-index"
         }
       ]
@@ -367,19 +367,6 @@
       ]
     },
     {
-      "name": "redox_syscall",
-      "identities": [
-        {
-          "version": "0.5.18",
-          "source": "registry+https://github.com/rust-lang/crates.io-index"
-        },
-        {
-          "version": "0.7.5",
-          "source": "registry+https://github.com/rust-lang/crates.io-index"
-        }
-      ]
-    },
-    {
       "name": "schemars",
       "identities": [
         {
@@ -414,6 +401,19 @@
         },
         {
           "version": "0.30.0",
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        }
+      ]
+    },
+    {
+      "name": "sha1",
+      "identities": [
+        {
+          "version": "0.10.7",
+          "source": "registry+https://github.com/rust-lang/crates.io-index"
+        },
+        {
+          "version": "0.11.0",
           "source": "registry+https://github.com/rust-lang/crates.io-index"
         }
       ]
@@ -697,5 +697,6 @@
     }
   ],
   "current_lock_validation": "2026-11-09 用户独立精确批准：Framework main3413d64dae23353c6d02c546ac374deded855827、锁95e3caab/654包，原107 registry duplicate身份完整保留，仅quick-xml0.42.0新增，现49组108身份。原默认fresh actual/canonical audit均自然0，在原4ignore下0漏洞/0额外warning；cargo-deny0.20.2原四策略scanner自然0/raw14a615b6/695282B，候选原parser同raw0，旧正式基线因锁不符的gate1保留。授权原件根local/dependency-exact-binding-20261109-r01/authorization.json，SHA256 b940901e6c755ea39725be1ad184c6713aa6c9c388f9c29e8d1b4d2ffd305733。本次正式采用后须原14控制及同raw正式严格gate实际0，尚不预填结果；不扩未来pin/锁/身份/风险，不继承Frame或CLI，不称完整SDK/Host/三语/main CI完成。",
-  "framework_pin": "3413d64dae23353c6d02c546ac374deded855827"
+  "framework_pin": "3413d64dae23353c6d02c546ac374deded855827",
+  "decision_20261215": "用户仅接受本次框架 3496f854 和 SDK 精确锁的 49 组 108 个身份及三项维护告警。清单 SHA256 df49e29c85a2e26134cdebbedecce4759d03c1e15692c4f096df09e018761d0f"
 }

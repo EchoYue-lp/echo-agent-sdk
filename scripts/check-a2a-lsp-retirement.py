@@ -15,8 +15,8 @@ EXTRAS = {
     ("echo_core::plugin::registry::ResolvedComponents::lsp_config_file", "struct_field"),
 }
 
-# 340组合与ADR0046精确来源迁移均绑定真实生成行；其余记录仍须与原rollback基线精等。
-FRAMEWORK_REVISION = '3413d64dae23353c6d02c546ac374deded855827'
+# 340组合、ADR0046 与 ADR0047精确来源迁移均绑定真实生成行；其余记录仍须与原rollback基线精等。
+FRAMEWORK_REVISION = '3496f854083e1605f2015a113e02c1d36a49dd1c'
 COMBINATION_RETIRED = frozenset([('echo_agent::state::AgentCheckpoint::current_plan', 'struct_field'),
  ('echo_agent::state::delete_persisted_conversation', 'function'),
  ('echo_core::agent::AgentCallback::on_tool_end', 'method'),
@@ -79,6 +79,45 @@ COMBINATION_RETAINED_ROUTE_SHA_PAIRS = {'bridge:agent_callback': ('8d5b70273ba08
                  '6173417199ebb28ba299e997107de9b463d9c16d9a7d1f67cc7d301d87107f6a')}
 COMBINATION_RETIRED_ROUTE = 'source:echo_agent::state::delete_persisted_conversation'
 
+# ADR0047 only replaces the checkpoint source. Keep the exact pre-existing
+# handle, mappings and operations. Pin the eight reviewed trait/serde deltas.
+COMBINATION_RETIRED = COMBINATION_RETIRED | {('echo_agent::state::AgentCheckpoint::messages_json', 'struct_field')}
+COMBINATION_ACCEPTED_ROW_SHA[('echo_agent::state::AgentCheckpoint::payload', 'struct_field')] = '6c4c975108662fd8aebed7c8df5d82bfdc00e1884d3c5ad31127c27143e7845a'
+COMBINATION_RETAINED_ROW_SHA_PAIRS.update({
+    ('echo_agent::agent::subagent::types::SubagentAccessMode', 'enum'): (
+        "9f74fcc8725494e8bf953cc7bb6131359afd70b8fb32ace45618f940569f5a57",
+        "efac0a47192594732324d0310e441f11972229f6b2e45793dc4a9218a31004c1",
+    ),
+    ('echo_agent::agent::subagent::types::SubagentKind', 'enum'): (
+        "ac355611705e73fe0e9e50c6810db722fbf8e75be82845a20632bec61d6a4552",
+        "ff65977ddccb8bccc4c164f1abb5c146da528b7f44ee1a527b4d0e020a413671",
+    ),
+    ('echo_agent::state::AgentCheckpoint::timestamp', 'struct_field'): (
+        "bbbf51c8d501e8045fe94a4836a98f81224aba050e8119c24ecf665fdbd0f8b6",
+        "5cde40e74b8f35afc98c3a1145ce8e12b767b20810ec4614ee9f934d6b9f18f8",
+    ),
+    ('echo_core::memory::conversation::StoredMessage', 'struct'): (
+        "b41cf9fb40a104613bd5d0b43d3682f6d9d0b86f7b1a9e1c87b97cb7e5af0a5b",
+        "2c52035d59cfc4f39873019248c88b1228d445374dcfb6d6f9ec0a8f2bef878f",
+    ),
+    ('echo_core::memory::conversation::StoredMessage::attachments_json', 'struct_field'): (
+        "a7ff7d7907d9e75635c1019e763166c01bd9b683dd3368ecb32ee8ab059f1719",
+        "ce52cae4b125bf6feea02bcb8d8c2690dd3a67ef31e394f597b582aae025cd93",
+    ),
+    ('echo_core::memory::conversation::StoredMessage::tool_calls_json', 'struct_field'): (
+        "2900397a62b5fe41e979f6265a801da7dea4aa49f86cfa3e6fb7fd3d43df1728",
+        "fa1541b8e77a545d14ef0b8c7c387b0c6c11499aad91ddc86bba97e92f6b454a",
+    ),
+    ('echo_core::memory::conversation::StoredMessage::tool_result_json', 'struct_field'): (
+        "a24401429d08b02f8eed988732848740a2bf7221f9105d25b8b0c8f1df3acdc1",
+        "655e52931dff5ab85a136dc3324f3b7ae168902a042e20d5333df0f2db5f0a2f",
+    ),
+    ('echo_integration::mcp::McpManager', 'struct'): (
+        "9922b76a32e3760785ed2ffd18e2f460b6a6e0c80b61a7006f585e89a28e5c2b",
+        "a09f37053fcc135d33537bd80278346e59d59ed16005820ac4c00835c21d1609",
+    ),
+})
+
 def canonical_sha(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -115,19 +154,19 @@ def check(root, baseline):
     assert EXTRAS <= old_entries.keys() and not original & EXTRAS
     withdrawn = original | EXTRAS
     assert len(withdrawn) == 269
-    assert len(COMBINATION_RETIRED) == 13
+    assert len(COMBINATION_RETIRED) == 14
     assert COMBINATION_RETIRED <= old_entries.keys() and not withdrawn & COMBINATION_RETIRED
     assert old_entries.keys() - new_entries.keys() == withdrawn | COMBINATION_RETIRED
     assert new_entries.keys() - old_entries.keys() == COMBINATION_ACCEPTED_ROW_SHA.keys()
     assert len(previous) == 5621 and len(previous) - len(withdrawn) == 5352
-    assert len(current) == 5344 and len(COMBINATION_ACCEPTED_ROW_SHA) == 5
+    assert len(current) == 5344 and len(COMBINATION_ACCEPTED_ROW_SHA) == 6
     for key, digest in COMBINATION_ACCEPTED_ROW_SHA.items():
         assert canonical_sha(new_entries[key]) == digest, f"Accepted replacement row drift: {key}"
-    # 仅承接原13行与ADR0046批准的1行派生元数据；完整行哈希继续拒绝其它漂移。
+    # 仅承接原14行与本次8行派生及序列化元数据；完整行哈希继续拒绝其它漂移。
     changes = {key for key in new_entries.keys() & old_entries.keys()
                if new_entries[key] != old_entries[key]}
     assert changes == COMBINATION_RETAINED_ROW_SHA_PAIRS.keys()
-    assert len(changes) == 14
+    assert len(changes) == 22
     for key, pair in COMBINATION_RETAINED_ROW_SHA_PAIRS.items():
         assert (canonical_sha(old_entries[key]), canonical_sha(new_entries[key])) == pair, key
     assert all(new_entries[key] == old_entries[key]
@@ -177,10 +216,10 @@ def check(root, baseline):
     assert f'rev = "{FRAMEWORK_REVISION}"' in host_manifest
     assert 'git = "https://github.com/EchoYue-lp/echo-agent.git"' in host_manifest
     print(json.dumps({"baseline": baseline, "a2a_lsp_retired_identities": 269,
-                      "additional_retired_identities": 13, "retained_identities": 5344,
+                      "additional_retired_identities": 14, "retained_identities": 5344,
                       "a2a_lsp_retired_routes": 23, "additional_retired_routes": 1,
                       "retained_routes": 430, "retired_operations": 39,
-                      "named_new_acceptances": 5, "exact_retained_entry_changes": 14,
+                      "named_new_acceptances": 6, "exact_retained_entry_changes": 22,
                       "unexplained_retained_entry_changes": 0}, indent=2))
 
 

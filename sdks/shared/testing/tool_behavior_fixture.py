@@ -156,7 +156,9 @@ def prepare(work: Path, url: str) -> None:
         ["bar", "bad", "label", "value"],
         error=True,
     )
-    db_url = f"sqlite://{work / 'fixture.db'}"
+    # macOS may return /var rather than /private/var for Java's temp directory.
+    # Use the actual fixture file for the framework's no-follow SQLite handle.
+    db_url = f"sqlite://{(work / 'fixture.db').resolve(strict=True)}"
     add(
         "database-read",
         "database.sql_query",
@@ -409,7 +411,7 @@ def verify(work: Path, results_path: Path) -> dict:
     assert parsed("database-reread") == db_result
     assert (
         results["database-refuse-write"]["value"]["error"]
-        == "Only read-only queries allowed (SELECT/SHOW/DESCRIBE/EXPLAIN), received: DELETE FROM records"
+        == "Only read-only query statements are allowed"
     )
     baseline = json.loads((work / "baseline.json").read_text())
     assert (

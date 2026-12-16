@@ -3,8 +3,8 @@
 //! The tool families (`_echo_agent/{files,shell,git,database,rag,chart,
 //! media,data,statistics,research,web}/op`) share one dispatcher: each
 //! operation names a real framework tool (`<family>.<tool_name>`), the
-//! positional arguments are bound to the tool's own JSON Schema parameter
-//! order, and execution goes through `Tool::execute_with_context` with
+//! positional arguments are bound to schema properties in SDK order,
+//! and execution goes through `Tool::execute_with_context` with
 //! the session's working directory — the exact path the in-conversation
 //! agent uses. Permission, sandbox, cwd and timeout behavior stay with
 //! the tools themselves; the Host adds no second policy layer.
@@ -331,20 +331,28 @@ fn family_tools(family: &str) -> FamilyTools {
     }
 }
 
-/// Bind positional wire arguments onto the tool's own JSON Schema
-/// parameter order. The schema is the tool's single source of truth; the
-/// Host never re-declares parameter names.
+/// Preserve the SDK's original argument positions when the framework adds
+/// a property in the middle of a tool schema. Validation stays with the tool.
 fn bind_parameters(
     operation: &str,
     tool: &dyn Tool,
     arguments: &[serde_json::Value],
 ) -> Result<ToolParameters, EchoSdkError> {
     let schema = tool.parameters();
-    let keys: Vec<String> = schema
+    let mut keys: Vec<String> = schema
         .get("properties")
         .and_then(serde_json::Value::as_object)
         .map(|properties| properties.keys().cloned().collect())
         .unwrap_or_default();
+    if tool.name() == "sql_query" {
+        // Older clients pass URL, SQL, limit, cursor. Bound values are optional.
+        const SQL_KEYS: [&str; 5] = ["connection_url", "query", "limit", "cursor", "parameters"];
+        if keys.len() != SQL_KEYS.len() || !keys.iter().all(|key| SQL_KEYS.contains(&key.as_str()))
+        {
+            return Err(invalid(operation, "unexpected sql_query parameter schema"));
+        }
+        keys = SQL_KEYS.map(str::to_owned).into();
+    }
     // Positional arity is independent of whether trailing arguments are null.
     if arguments.len() > keys.len() {
         return Err(invalid(
@@ -365,6 +373,32 @@ fn bind_parameters(
         ));
     }
     Ok(parameters)
+}
+
+#[cfg(all(test, feature = "framework-database"))]
+#[test]
+fn sql_arguments_keep_cursor_and_optional_bindings_in_sdk_order() -> Result<(), String> {
+    use serde_json::json;
+    let tool = echo_agent::tools::database::SqlQueryTool;
+    let args = [
+        json!("sqlite://local.db"),
+        json!("SELECT ?"),
+        json!(null),
+        json!("next"),
+        json!([{"type": "integer", "value": 7}]),
+    ];
+    for operation in ["sql_query", "database.sql_query"] {
+        let params = bind_parameters(operation, &tool, &args).map_err(|e| e.message)?;
+        assert_eq!(params.get("query"), Some(&args[1]));
+        assert!(!params.contains_key("limit"));
+        assert_eq!(params.get("cursor"), Some(&args[3]));
+        assert_eq!(params.get("parameters"), Some(&args[4]));
+        let legacy = bind_parameters(operation, &tool, &args[..2]).map_err(|e| e.message)?;
+        assert_eq!(legacy.get("query"), Some(&args[1]));
+        assert!(!legacy.contains_key("parameters"));
+        assert!(bind_parameters(operation, &tool, &vec![serde_json::Value::Null; 6]).is_err());
+    }
+    Ok(())
 }
 
 /// Dispatch one tool-family operation. `working_dir` is the session's

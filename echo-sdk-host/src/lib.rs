@@ -17,6 +17,8 @@
 // churn the host code without changing behavior: these results never cross a
 // hot loop and the process is local and single-tenant.
 #![allow(clippy::result_large_err)]
+// The Host's async bridge requires a deeper Send trait proof with the HTTP stack.
+#![recursion_limit = "256"]
 
 mod config;
 #[cfg(feature = "runtime")]

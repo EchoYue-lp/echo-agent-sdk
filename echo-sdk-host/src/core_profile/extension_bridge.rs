@@ -8730,6 +8730,23 @@ fn close_factory_stream(
 }
 
 impl Agent for ExtensionCustomAgentProxy {
+    fn fork_task_execution<'a>(
+        &'a self,
+        runtime_state_id: &'a str,
+    ) -> futures::future::BoxFuture<'a, echo_agent::error::Result<Arc<dyn Agent>>> {
+        Box::pin(async move {
+            if runtime_state_id.trim().is_empty() || self.factory_lease.is_some() {
+                return Err(ReactError::Other(
+                    "custom agent requires a named session and a direct registration".into(),
+                ));
+            }
+            // The proxy holds no history. The framework owns each execution window
+            // and supplies the original invocation context with each request.
+            // Keep the ACP session id for cancellation and callback ownership.
+            Ok(Arc::new(self.clone()) as Arc<dyn Agent>)
+        })
+    }
+
     fn name(&self) -> &str {
         &self.descriptor.name
     }

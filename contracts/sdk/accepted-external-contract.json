@@ -31300,8 +31300,10 @@
         "Clone",
         "Copy",
         "Debug",
+        "Deserialize",
         "Eq",
         "PartialEq",
+        "Serialize",
         "StructuralPartialEq"
       ],
       "route": {
@@ -47899,7 +47901,9 @@
       "derived_traits": [
         "Clone",
         "Debug",
-        "Default"
+        "Default",
+        "Deserialize",
+        "Serialize"
       ],
       "route": {
         "route": "value:subagent",
@@ -177121,7 +177125,9 @@
       "sdk_scope": "external_contract",
       "acp_relationship": "echo_extension",
       "semantic_rule": "long-lived-resource",
-      "derived_traits": [],
+      "derived_traits": [
+        "Clone"
+      ],
       "route": {
         "route": "family:mcp",
         "surface": "family",
@@ -200257,10 +200263,7 @@
         "Clone",
         "Debug",
         "Deserialize",
-        "Eq",
-        "PartialEq",
-        "Serialize",
-        "StructuralPartialEq"
+        "Serialize"
       ],
       "route": {
         "route": "value:memory",
@@ -200313,7 +200316,7 @@
       "feature_semantics": "default",
       "signatures": [
         {
-          "digest": "sha256:dd575c360b47057f194993d51bbf9684c383318bca9291de57ea37ed5a8a3ae4"
+          "digest": "sha256:f24a480adb49aa88407dff6441fee815535904fb1314e14b8c093cfa5f5ac890"
         }
       ],
       "classification": "wire_value",
@@ -200332,7 +200335,7 @@
         "feature_semantics": "default",
         "signatures": [
           {
-            "digest": "sha256:dd575c360b47057f194993d51bbf9684c383318bca9291de57ea37ed5a8a3ae4"
+            "digest": "sha256:f24a480adb49aa88407dff6441fee815535904fb1314e14b8c093cfa5f5ac890"
           }
         ],
         "mapping": "echo_extension via serializable-value; Rust remains authoritative",
@@ -200667,7 +200670,7 @@
       "feature_semantics": "default",
       "signatures": [
         {
-          "digest": "sha256:dd575c360b47057f194993d51bbf9684c383318bca9291de57ea37ed5a8a3ae4"
+          "digest": "sha256:f24a480adb49aa88407dff6441fee815535904fb1314e14b8c093cfa5f5ac890"
         }
       ],
       "classification": "wire_value",
@@ -200686,7 +200689,7 @@
         "feature_semantics": "default",
         "signatures": [
           {
-            "digest": "sha256:dd575c360b47057f194993d51bbf9684c383318bca9291de57ea37ed5a8a3ae4"
+            "digest": "sha256:f24a480adb49aa88407dff6441fee815535904fb1314e14b8c093cfa5f5ac890"
           }
         ],
         "mapping": "echo_extension via serializable-value; Rust remains authoritative",
@@ -200726,7 +200729,7 @@
       "feature_semantics": "default",
       "signatures": [
         {
-          "digest": "sha256:dd575c360b47057f194993d51bbf9684c383318bca9291de57ea37ed5a8a3ae4"
+          "digest": "sha256:f24a480adb49aa88407dff6441fee815535904fb1314e14b8c093cfa5f5ac890"
         }
       ],
       "classification": "wire_value",
@@ -200745,7 +200748,7 @@
         "feature_semantics": "default",
         "signatures": [
           {
-            "digest": "sha256:dd575c360b47057f194993d51bbf9684c383318bca9291de57ea37ed5a8a3ae4"
+            "digest": "sha256:f24a480adb49aa88407dff6441fee815535904fb1314e14b8c093cfa5f5ac890"
           }
         ],
         "mapping": "echo_extension via serializable-value; Rust remains authoritative",
@@ -231453,17 +231456,17 @@
       }
     },
     {
-      "path": "echo_agent::state::AgentCheckpoint::messages_json",
+      "path": "echo_agent::state::AgentCheckpoint::payload",
       "kind": "struct_field",
       "source_paths": [
-        "echo_agent::state::AgentCheckpoint::messages_json"
+        "echo_agent::state::AgentCheckpoint::payload"
       ],
       "features": [],
       "full_only": false,
       "feature_semantics": "default",
       "signatures": [
         {
-          "digest": "sha256:663bff8c5efb04915b7670f724966d73226af541ef75f73dfc90a5a40f4a24e8"
+          "digest": "sha256:eaeb48010f343770b6ecac787f1528b8bf957d6ee401a86659c3efdef532fb96"
         }
       ],
       "classification": "wire_value",
@@ -231482,7 +231485,7 @@
         "feature_semantics": "default",
         "signatures": [
           {
-            "digest": "sha256:663bff8c5efb04915b7670f724966d73226af541ef75f73dfc90a5a40f4a24e8"
+            "digest": "sha256:eaeb48010f343770b6ecac787f1528b8bf957d6ee401a86659c3efdef532fb96"
           }
         ],
         "mapping": "echo_extension via serializable-value; Rust remains authoritative",
@@ -231522,7 +231525,7 @@
       "feature_semantics": "default",
       "signatures": [
         {
-          "digest": "sha256:a88ab4281cb30379d08b7831b9f12537daf6fbca8251e936f231e4f7758804b2"
+          "digest": "sha256:eea9427b8f7bde9f8d77d3658938ddb487b007158c3815bbad4d908c60415dd7"
         }
       ],
       "classification": "wire_value",
@@ -231541,7 +231544,7 @@
         "feature_semantics": "default",
         "signatures": [
           {
-            "digest": "sha256:a88ab4281cb30379d08b7831b9f12537daf6fbca8251e936f231e4f7758804b2"
+            "digest": "sha256:eea9427b8f7bde9f8d77d3658938ddb487b007158c3815bbad4d908c60415dd7"
           }
         ],
         "mapping": "echo_extension via serializable-value; Rust remains authoritative",

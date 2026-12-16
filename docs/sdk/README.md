@@ -9,11 +9,18 @@ family 操作，当时保留5352项身份／431条路由，新增接受为零。
 及三个具名 LSP plugin 身份；该历史证明见[ADR0042](../adr/0042-sdk-a2a-lsp-retirement-boundary.md)
 和[精确处置](governance/a2a-lsp-retirement-boundary.md)。
 
-当前 Host 通过 HTTPS 精确依赖 Framework main `3413d64dae23353c6d02c546ac374deded855827`
+当前框架 pin、依赖锁和来源核对见[验证记录](governance/framework-development-pin-status.md)。
+[ADR 0047](../adr/0047-checkpoint-payload.md) 仅将检查点的 Rust 来源从 `AgentCheckpoint::messages_json`
+替换为 `AgentCheckpoint::payload`。三种语言仍以字符串传递框架 v4 检查点。
+详细的版本约束见[原生消息](native-messages.md)。
+
+## 2026-11-09 历史记录
+
+当时 Host 通过 HTTPS 精确依赖 Framework main `3413d64dae23353c6d02c546ac374deded855827`
 （tree `82a242196acd66a92cf0ad3a8708fa2e14e83117`），SDK 锁 SHA-256 为
 `95e3caabaf5e72fc71ad1d6b79964eae1883b297f0006667e39c4c3a6eb8c5e5`，
 共 654 包；13 个 Git 包来自同一精确来源。
-当前范围仍为 5344 项 accepted 身份／430 条路由。[ADR0044](../adr/0044-sdk-source-disposition-native-callback.md)
+当时范围为 5344 项 accepted 身份／430 条路由。[ADR0044](../adr/0044-sdk-source-disposition-native-callback.md)
 记录原具名处置；[ADR0046](../adr/0046-cache-layout-source-identity-projection.md) 只再退役两个
 `runtime_context` 字段来源、接受两个对应 `dynamic` 字段来源。保留行 `ContextProjection`
 仅增加派生 `Default`，不接受 `Default::default` 身份，不新增公开语言字段或 RPC。
